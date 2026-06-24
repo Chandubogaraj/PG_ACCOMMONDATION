@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">
+  <rect width="400" height="250" fill="#e8efee"/>
+  <rect x="160" y="80" width="80" height="70" fill="#c8dbd8" rx="4"/>
+  <rect x="175" y="110" width="20" height="40" fill="#a0c0bc"/>
+  <rect x="215" y="110" width="20" height="20" fill="#a0c0bc"/>
+  <polygon points="140,80 200,40 260,80" fill="#b8d0cd"/>
+  <text x="200" y="185" font-family="sans-serif" font-size="13" fill="#6b8682" text-anchor="middle">Property Image</text>
+</svg>

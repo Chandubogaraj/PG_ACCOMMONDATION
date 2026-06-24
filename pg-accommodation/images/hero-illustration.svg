@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <!-- Building -->
+  <rect x="100" y="80" width="200" height="160" fill="rgba(255,255,255,.2)" rx="8"/>
+  <rect x="110" y="90" width="180" height="140" fill="rgba(255,255,255,.15)" rx="6"/>
+  <!-- Roof -->
+  <polygon points="90,82 200,20 310,82" fill="rgba(255,255,255,.3)"/>
+  <!-- Windows -->
+  <rect x="130" y="110" width="35" height="30" fill="rgba(255,209,102,.6)" rx="3"/>
+  <rect x="183" y="110" width="35" height="30" fill="rgba(255,209,102,.6)" rx="3"/>
+  <rect x="235" y="110" width="35" height="30" fill="rgba(255,255,255,.5)" rx="3"/>
+  <rect x="130" y="155" width="35" height="30" fill="rgba(255,255,255,.5)" rx="3"/>
+  <rect x="183" y="155" width="35" height="30" fill="rgba(255,209,102,.6)" rx="3"/>
+  <rect x="235" y="155" width="35" height="30" fill="rgba(255,255,255,.5)" rx="3"/>
+  <!-- Door -->
+  <rect x="175" y="190" width="50" height="50" fill="rgba(255,255,255,.4)" rx="4"/>
+  <circle cx="218" cy="215" r="3" fill="rgba(255,255,255,.9)"/>
+  <!-- Trees -->
+  <circle cx="70" cy="195" r="28" fill="rgba(255,255,255,.2)"/>
+  <rect x="67" y="218" width="6" height="22" fill="rgba(255,255,255,.2)"/>
+  <circle cx="335" cy="200" r="22" fill="rgba(255,255,255,.2)"/>
+  <rect x="332" y="220" width="6" height="20" fill="rgba(255,255,255,.2)"/>
+  <!-- Ground -->
+  <ellipse cx="200" cy="245" rx="155" ry="12" fill="rgba(0,0,0,.08)"/>
+  <!-- Location pin -->
+  <circle cx="200" cy="12" r="12" fill="#ffd166"/>
+  <text x="200" y="17" font-family="sans-serif" font-size="12" text-anchor="middle">📍</text>
+</svg>

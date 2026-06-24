@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-url" content="../">
+  <title>Shortlist Component – PG Stay (React)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <!-- React CDN (development) -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <span class="brand-text">PG<span class="brand-dot">.</span>Stay</span>
+      </a>
+      <div class="ms-auto">
+        <a href="../listing.html" class="btn btn-outline-secondary btn-sm rounded-pill me-2">← Back to Listings</a>
+        <span class="badge bg-secondary">React Component Demo</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- React mount point -->
+  <div id="react-shortlist-root" class="container py-5"></div>
+
+  <div id="toastArea" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- React Component -->
+  <script type="text/babel">
+    const { useState, useEffect, useCallback } = React;
+
+    const BASE = '../';
+
+    // ---- Reusable: Star display ----
+    function Stars({ rating }) {
+      const full  = Math.floor(rating);
+      const stars = '★'.repeat(full) + '☆'.repeat(5 - full);
+      return <span style={{color:'#f59e0b'}}>{stars}</span>;
+    }
+
+    // ---- Property Card ----
+    function PropertyCard({ prop, onRemove }) {
+      const [removing, setRemoving] = useState(false);
+      const img = prop.image ? (BASE + prop.image) : (BASE + 'images/placeholder.jpg');
+
+      const handleRemove = async () => {
+        setRemoving(true);
+        const body = new URLSearchParams({action: 'interest', property_id: prop.id});
+        const res  = await fetch(BASE + 'php/properties.php', {method: 'POST', body});
+        const data = await res.json();
+        if (data.success && !data.interested) {
+          onRemove(prop.id);
+        }
+        setRemoving(false);
+      };
+
+      const genderClass = {Male:'male', Female:'female', Any:'any'}[prop.gender] || 'any';
+
+      return (
+        <div className="col">
+          <div className="prop-card h-100">
+            <div className="prop-card-img">
+              <img src={img} alt={prop.name}
+                   onError={e => { e.target.src = BASE + 'images/placeholder.jpg'; }}
+                   loading="lazy" />
+              <span className={`badge-gender ${genderClass}`}>{prop.gender}</span>
+              <button
+                className="btn-interest active"
+                onClick={handleRemove}
+                disabled={removing}
+                title="Remove from shortlist"
+              >
+                {removing ? '⏳' : '❤️'}
+              </button>
+            </div>
+            <div className="prop-card-body">
+              <div className="d-flex justify-content-between align-items-start mb-1">
+                <h5 className="prop-name mb-0">{prop.name}</h5>
+                <span className="prop-rating ms-2">
+                  <Stars rating={prop.rating} /> {prop.rating}
+                </span>
+              </div>
+              <p className="prop-location">📍 {prop.city}</p>
+              <div className="prop-price">
+                ₹{Number(prop.price).toLocaleString('en-IN')} <small>/ month</small>
+              </div>
+              <a href={`../property-detail.html?id=${prop.id}`}
+                 className="btn-view-detail mt-2 d-block text-center text-decoration-none">
+                View Details →
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ---- Filter Bar ----
+    function FilterBar({ properties, onFilter }) {
+      const [city,   setCity]   = useState('');
+      const [gender, setGender] = useState('');
+      const [sort,   setSort]   = useState('rating');
+
+      const cities = [...new Set(properties.map(p => p.city))];
+
+      useEffect(() => {
+        let filtered = [...properties];
+        if (city)   filtered = filtered.filter(p => p.city === city);
+        if (gender) filtered = filtered.filter(p => p.gender === gender || p.gender === 'Any');
+        if (sort === 'price-asc')  filtered.sort((a,b) => a.price - b.price);
+        if (sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+        if (sort === 'rating')     filtered.sort((a,b) => b.rating - a.rating);
+        onFilter(filtered);
+      }, [city, gender, sort, properties]);
+
+      return (
+        <div className="d-flex flex-wrap gap-3 align-items-center mb-4 p-3 rounded-3"
+             style={{background:'var(--clr-surface)',border:'1px solid var(--clr-border)'}}>
+          <span className="fw-600" style={{fontFamily:'var(--font-display)'}}>🎛️ Filter:</span>
+          <select className="form-select form-select-sm" style={{width:'auto'}}
+                  value={city} onChange={e => setCity(e.target.value)}>
+            <option value="">All Cities</option>
+            {cities.map(c => <option key={c} value={c}>{c}</option>)}
+          </select>
+          <select className="form-select form-select-sm" style={{width:'auto'}}
+                  value={gender} onChange={e => setGender(e.target.value)}>
+            <option value="">Any Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+          <select className="form-select form-select-sm" style={{width:'auto'}}
+                  value={sort} onChange={e => setSort(e.target.value)}>
+            <option value="rating">Top Rated</option>
+            <option value="price-asc">Price ↑</option>
+            <option value="price-desc">Price ↓</option>
+          </select>
+        </div>
+      );
+    }
+
+    // ---- Toast ----
+    function Toast({ msg, type, onClose }) {
+      useEffect(() => {
+        const t = setTimeout(onClose, 3000);
+        return () => clearTimeout(t);
+      }, []);
+      const bg = type === 'success' ? '#1a7f74' : '#f26b5b';
+      return (
+        <div style={{
+          background: bg, color:'#fff', padding:'12px 20px', borderRadius:'10px',
+          boxShadow:'0 4px 16px rgba(0,0,0,.15)', marginTop:'8px',
+          display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px',
+          minWidth:'240px'
+        }}>
+          <span>{type === 'success' ? '✓' : '✕'} {msg}</span>
+          <button onClick={onClose} style={{background:'none',border:'none',color:'#fff',cursor:'pointer',fontSize:'1rem'}}>×</button>
+        </div>
+      );
+    }
+
+    // ---- Main Shortlist App ----
+    function ShortlistApp() {
+      const [allProps,      setAllProps]      = useState([]);
+      const [filteredProps, setFilteredProps] = useState([]);
+      const [loading,       setLoading]       = useState(true);
+      const [loggedIn,      setLoggedIn]      = useState(false);
+      const [toasts,        setToasts]        = useState([]);
+
+      const addToast = (msg, type = 'success') => {
+        const id = Date.now();
+        setToasts(prev => [...prev, {id, msg, type}]);
+      };
+      const removeToast = id => setToasts(prev => prev.filter(t => t.id !== id));
+
+      // Check auth
+      useEffect(() => {
+        fetch(BASE + 'php/auth.php', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+          body:    'action=status'
+        })
+        .then(r => r.json())
+        .then(data => {
+          setLoggedIn(data.loggedIn);
+          if (data.loggedIn) fetchShortlist();
+          else setLoading(false);
+        });
+      }, []);
+
+      const fetchShortlist = async () => {
+        setLoading(true);
+        const res  = await fetch(BASE + 'php/properties.php?action=shortlist');
+        const data = await res.json();
+        if (data.success) {
+          setAllProps(data.data);
+          setFilteredProps(data.data);
+        }
+        setLoading(false);
+      };
+
+      const handleRemove = useCallback(id => {
+        setAllProps(prev => prev.filter(p => p.id !== id));
+        addToast('Removed from shortlist');
+      }, []);
+
+      if (loading) return (
+        <div className="text-center py-5">
+          <div className="spinner-border" style={{color:'var(--clr-primary)'}} role="status"></div>
+          <p className="mt-3 text-muted">Loading your shortlist…</p>
+        </div>
+      );
+
+      if (!loggedIn) return (
+        <div className="empty-state">
+          <div className="icon">🔐</div>
+          <h5>Login to view your shortlist</h5>
+          <p className="text-muted">Save properties while browsing and they'll appear here.</p>
+          <a href="../listing.html" className="btn btn-primary mt-3 rounded-pill">
+            Browse Properties
+          </a>
+        </div>
+      );
+
+      return (
+        <>
+          {/* Toast area */}
+          <div style={{position:'fixed',bottom:'24px',right:'24px',zIndex:9999}}>
+            {toasts.map(t => (
+              <Toast key={t.id} msg={t.msg} type={t.type} onClose={() => removeToast(t.id)} />
+            ))}
+          </div>
+
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 className="section-heading">My <span>Shortlist</span></h2>
+              <p className="section-sub">
+                {allProps.length} {allProps.length === 1 ? 'property' : 'properties'} saved
+              </p>
+            </div>
+            <a href="../listing.html"
+               className="btn btn-outline-secondary btn-sm rounded-pill">+ Add More</a>
+          </div>
+
+          {allProps.length > 0 && (
+            <FilterBar properties={allProps} onFilter={setFilteredProps} />
+          )}
+
+          {filteredProps.length === 0 && allProps.length > 0 ? (
+            <div className="empty-state">
+              <div className="icon">🔍</div>
+              <h5>No matches for these filters</h5>
+            </div>
+          ) : allProps.length === 0 ? (
+            <div className="empty-state">
+              <div className="icon">💔</div>
+              <h5>No properties shortlisted yet</h5>
+              <p className="text-muted">Browse and click ❤️ on properties to save them here.</p>
+              <a href="../listing.html"
+                 className="btn mt-3 rounded-pill text-white"
+                 style={{background:'var(--clr-primary)'}}>
+                Browse Properties
+              </a>
+            </div>
+          ) : (
+            <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+              {filteredProps.map(p => (
+                <PropertyCard key={p.id} prop={p} onRemove={handleRemove} />
+              ))}
+            </div>
+          )}
+        </>
+      );
+    }
+
+    // Mount
+    const root = ReactDOM.createRoot(document.getElementById('react-shortlist-root'));
+    root.render(<ShortlistApp />);
+  </script>
+</body>
+</html>

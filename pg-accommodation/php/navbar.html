@@ -1,0 +1,39 @@
+<!-- ====== Shared Navbar ====== -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-text">PG<span class="brand-dot">.</span>Stay</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="listing.html">Browse PGs</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="shortlist.html">
+            Shortlist <span id="shortlist-count">0</span>
+          </a>
+        </li>
+        <!-- Not logged in -->
+        <li class="nav-item" id="navLoginBtn">
+          <a class="nav-link btn-nav-login"
+             data-bs-toggle="modal" data-bs-target="#authModal" href="#">Login / Sign Up</a>
+        </li>
+        <!-- Logged in -->
+        <li class="nav-item d-none" id="navUserArea">
+          <div class="d-flex align-items-center gap-2">
+            <span class="fw-semibold text-primary-custom" id="navUserName"></span>
+            <button class="btn-nav-logout" id="logoutBtn">Logout</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-url" content="./">
+  <title>PG Stay – Find Student Accommodation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="home">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-text">PG<span class="brand-dot">.</span>Stay</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="listing.html">Browse PGs</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="shortlist.html">Shortlist <span id="shortlist-count">0</span></a>
+          </li>
+          <li class="nav-item" id="navLoginBtn">
+            <a class="nav-link btn-nav-login" data-bs-toggle="modal"
+               data-bs-target="#authModal" href="#">Login / Sign Up</a>
+          </li>
+          <li class="nav-item d-none" id="navUserArea">
+            <div class="d-flex align-items-center gap-2">
+              <span class="fw-semibold text-primary-custom" id="navUserName"></span>
+              <button class="btn-nav-logout" id="logoutBtn">Logout</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1>Find Your Perfect<br><span>Student PG</span> Near You</h1>
+          <p>Verified paying-guest accommodations for students across top cities. Safe, affordable, and homely.</p>
+
+          <!-- Hero search -->
+          <div class="hero-search">
+            <form id="heroSearchForm">
+              <div class="row g-2">
+                <div class="col-md-4">
+                  <select class="form-select" id="heroCity">
+                    <option value="">Select City</option>
+                    <option>Hyderabad</option>
+                    <option>Bangalore</option>
+                    <option>Pune</option>
+                    <option>Mumbai</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <select class="form-select" id="heroGender">
+                    <option value="">Any Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Any</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <button type="submit" class="btn-search">🔍 Search PGs</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center">
+          <img src="images/hero-illustration.svg" alt="Student accommodation"
+               onerror="this.style.display='none'" style="max-height:280px">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip py-4">
+    <div class="container">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-3 stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Listed PGs</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item">
+          <div class="stat-num">12K+</div>
+          <div class="stat-label">Happy Students</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Cities Covered</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item">
+          <div class="stat-num">4.5★</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Properties -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <h2 class="section-heading">Featured <span>PG Properties</span></h2>
+          <p class="section-sub">Hand-picked accommodations with top ratings</p>
+        </div>
+        <a href="listing.html" class="btn btn-outline-secondary btn-sm rounded-pill d-none d-md-block">
+          View All →
+        </a>
+      </div>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="propGrid">
+        <!-- JS populated -->
+      </div>
+      <div class="text-center mt-4 d-md-none">
+        <a href="listing.html" class="btn btn-outline-secondary rounded-pill">View All Properties</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why PG Stay -->
+  <section class="py-5" style="background:var(--clr-surface)">
+    <div class="container">
+      <h2 class="section-heading text-center mb-2">Why <span>PG Stay?</span></h2>
+      <p class="section-sub text-center mb-5">Everything a student needs in one place</p>
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="p-4">
+            <div style="font-size:2.5rem">✅</div>
+            <h6 class="fw-700 mt-3" style="font-family:var(--font-display);font-weight:700">Verified Listings</h6>
+            <p class="text-muted small">Every property is physically verified before listing.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-4">
+            <div style="font-size:2.5rem">💰</div>
+            <h6 class="fw-700 mt-3" style="font-family:var(--font-display);font-weight:700">Best Prices</h6>
+            <p class="text-muted small">No hidden charges. Pay what you see.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-4">
+            <div style="font-size:2.5rem">🔒</div>
+            <h6 class="fw-700 mt-3" style="font-family:var(--font-display);font-weight:700">Safe & Secure</h6>
+            <p class="text-muted small">24/7 CCTV surveillance and security personnel.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-4">
+            <div style="font-size:2.5rem">📱</div>
+            <h6 class="fw-700 mt-3" style="font-family:var(--font-display);font-weight:700">Easy Booking</h6>
+            <p class="text-muted small">Express interest with one tap. Move in smoothly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-5" style="background:linear-gradient(135deg,var(--clr-primary),var(--clr-primary-lt))">
+    <div class="container text-center text-white">
+      <h2 style="font-family:var(--font-display);font-weight:700">Ready to find your new home?</h2>
+      <p style="opacity:.85">Browse hundreds of student-friendly PGs across Hyderabad, Bangalore, Pune & Mumbai.</p>
+      <a href="listing.html" class="btn btn-light fw-600 rounded-pill px-4 mt-2"
+         style="color:var(--clr-primary);font-weight:600">Browse All PGs →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="brand-text fs-4 fw-700 mb-2" style="font-family:var(--font-display)">
+            PG<span style="color:var(--clr-accent)">.</span>Stay
+          </div>
+          <p style="font-size:.85rem;max-width:260px">
+            India's student accommodation platform. Find safe, affordable PGs near your college.
+          </p>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="footer-heading">Explore</div>
+          <div class="d-flex flex-column gap-1" style="font-size:.85rem">
+            <a href="index.html">Home</a>
+            <a href="listing.html">Browse PGs</a>
+            <a href="shortlist.html">My Shortlist</a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <div class="footer-heading">Cities</div>
+          <div class="d-flex flex-column gap-1" style="font-size:.85rem">
+            <a href="listing.html?city=Hyderabad">Hyderabad</a>
+            <a href="listing.html?city=Bangalore">Bangalore</a>
+            <a href="listing.html?city=Pune">Pune</a>
+            <a href="listing.html?city=Mumbai">Mumbai</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="footer-heading">Contact</div>
+          <div style="font-size:.85rem">
+            <p class="mb-1">📧 support@pgstay.com</p>
+            <p class="mb-1">📞 1800-PG-STAY</p>
+            <p class="mb-0">📍 Hyderabad, India</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        © 2025 PG Stay. Built for student accommodation. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Welcome to PG Stay</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Login panel -->
+          <div class="auth-panel" id="loginPanel">
+            <h6 class="fw-600 mb-3" style="font-family:var(--font-display)">Log In to Your Account</h6>
+            <form id="loginForm">
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="loginEmail"
+                       name="loginEmail" placeholder="Email" required>
+                <label for="loginEmail">Email address</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="loginPass"
+                       name="loginPass" placeholder="Password" required>
+                <label for="loginPass">Password</label>
+              </div>
+              <button type="submit" class="btn-auth-submit">Log In</button>
+            </form>
+            <p class="auth-toggle mt-3">Don't have an account?
+              <a class="auth-toggle-link">Sign up</a></p>
+          </div>
+          <!-- Signup panel -->
+          <div class="auth-panel d-none" id="signupPanel">
+            <h6 class="fw-600 mb-3" style="font-family:var(--font-display)">Create an Account</h6>
+            <form id="signupForm">
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="signupName"
+                       name="signupName" placeholder="Full name" required>
+                <label for="signupName">Full name</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="signupEmail"
+                       name="signupEmail" placeholder="Email" required>
+                <label for="signupEmail">Email address</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="signupPass"
+                       name="signupPass" placeholder="Password" minlength="6" required>
+                <label for="signupPass">Password (min 6 chars)</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="tel" class="form-control" id="signupPhone"
+                       name="signupPhone" placeholder="Phone">
+                <label for="signupPhone">Phone (optional)</label>
+              </div>
+              <button type="submit" class="btn-auth-submit">Create Account</button>
+            </form>
+            <p class="auth-toggle mt-3">Already have an account?
+              <a class="auth-toggle-link">Log in</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast area -->
+  <div id="toastArea" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Load featured (top 6 by rating) on home page
+    document.addEventListener('DOMContentLoaded', () => {
+      // main.js checkAuth fires first, then this loads properties
+      fetch('./php/properties.php?action=list&max=99999')
+        .then(r => r.json())
+        .then(data => {
+          const grid = document.getElementById('propGrid');
+          if (!data.success || !data.data.length) return;
+          const top6 = data.data.slice(0, 6);
+          // Use the global buildPropertyCard after main.js loads
+          setTimeout(() => {
+            grid.innerHTML = top6.map(p => {
+              const BASE = './';
+              const img = p.image ? (BASE + p.image) : (BASE + 'images/placeholder.jpg');
+              const heart = p.is_interested ? '❤️' : '🤍';
+              const intCls = p.is_interested ? ' active' : '';
+              const stars = ['','★','★★','★★★','★★★★','★★★★★'];
+              const r = Math.round(p.rating);
+              return `<div class="col">
+                <div class="prop-card" data-id="${p.id}">
+                  <div class="prop-card-img">
+                    <img src="${img}" alt="${p.name}" loading="lazy"
+                         onerror="this.src='${BASE}images/placeholder.jpg'">
+                    <span class="badge-gender ${p.gender==='Male'?'male':p.gender==='Female'?'female':'any'}">${p.gender}</span>
+                    <button class="btn-interest${intCls}" data-pid="${p.id}">${heart}</button>
+                  </div>
+                  <div class="prop-card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                      <h5 class="prop-name mb-0">${p.name}</h5>
+                      <span class="prop-rating ms-2"><span class="stars">★</span> ${p.rating}</span>
+                    </div>
+                    <p class="prop-location"><span>📍</span>${p.city}</p>
+                    <div class="prop-price">₹${Number(p.price).toLocaleString('en-IN')} <small>/ month</small></div>
+                    <button class="btn-view-detail mt-2" data-id="${p.id}">View Details →</button>
+                  </div>
+                </div>
+              </div>`;
+            }).join('');
+            // Attach events
+            document.querySelectorAll('.btn-view-detail').forEach(btn => {
+              btn.addEventListener('click', () => {
+                window.location.href = './property-detail.html?id=' + btn.dataset.id;
+              });
+            });
+            document.querySelectorAll('.btn-interest').forEach(btn => {
+              btn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                if (!currentUser) {
+                  showToast('Please log in to save properties', 'error');
+                  new bootstrap.Modal(document.getElementById('authModal')).show();
+                  return;
+                }
+                const pid = btn.dataset.pid;
+                const body = new URLSearchParams({action:'interest', property_id: pid});
+                const result = await fetch('./php/properties.php', {method:'POST', body}).then(r => r.json());
+                if (result.success) {
+                  btn.textContent = result.interested ? '❤️' : '🤍';
+                  btn.classList.toggle('active', result.interested);
+                  showToast(result.interested ? 'Added to shortlist!' : 'Removed from shortlist');
+                }
+              });
+            });
+          }, 100);
+        });
+    });
+  </script>
+</body>
+</html>

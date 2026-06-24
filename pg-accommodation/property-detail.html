@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="base-url" content="./">
+  <title>Property Detail – PG Stay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-page="detail">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-text">PG<span class="brand-dot">.</span>Stay</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="listing.html">Browse PGs</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="shortlist.html">Shortlist <span id="shortlist-count">0</span></a>
+          </li>
+          <li class="nav-item" id="navLoginBtn">
+            <a class="nav-link btn-nav-login" data-bs-toggle="modal"
+               data-bs-target="#authModal" href="#">Login / Sign Up</a>
+          </li>
+          <li class="nav-item d-none" id="navUserArea">
+            <div class="d-flex align-items-center gap-2">
+              <span class="fw-semibold text-primary-custom" id="navUserName"></span>
+              <button class="btn-nav-logout" id="logoutBtn">Logout</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div style="background:var(--clr-surface);border-bottom:1px solid var(--clr-border)" class="py-3">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="listing.html">Browse PGs</a></li>
+          <li class="breadcrumb-item active" id="breadcrumbProp">Loading...</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Detail Content -->
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <!-- Left: Gallery + Description -->
+      <div class="col-lg-7">
+        <div class="detail-gallery mb-4">
+          <img id="detailImg" src="images/placeholder.jpg" alt="Property Image">
+        </div>
+
+        <!-- Description -->
+        <div class="detail-info-card mb-4">
+          <h4 style="font-family:var(--font-display);font-weight:700" id="detailName">Loading…</h4>
+          <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+            <span class="prop-location mb-0">📍 <span id="detailAddress"></span></span>
+            <span class="prop-rating"><span class="stars" id="detailRatingStars">★★★★★</span>
+              <span id="detailRating"></span></span>
+            <span id="intCountBadge"
+                  style="font-size:.8rem;color:var(--clr-muted)" id="detailIntCount"></span>
+          </div>
+          <p style="color:var(--clr-muted);line-height:1.7" id="detailDesc">Loading description…</p>
+        </div>
+
+        <!-- Amenities -->
+        <div class="detail-info-card">
+          <h5 style="font-family:var(--font-display);font-weight:700;margin-bottom:16px">
+            ✨ Amenities
+          </h5>
+          <div id="amenitiesContainer" class="d-flex flex-wrap gap-2">
+            <!-- JS populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Booking card -->
+      <div class="col-lg-5">
+        <div class="detail-info-card" style="position:sticky;top:90px">
+          <div class="mb-3">
+            <div class="detail-price" id="detailPrice">₹–</div>
+            <div class="text-muted" style="font-size:.85rem">per month (all inclusive)</div>
+          </div>
+          <hr style="border-color:var(--clr-border)">
+          <div class="row g-2 mb-3 text-sm" style="font-size:.9rem">
+            <div class="col-5 text-muted">City</div>
+            <div class="col-7 fw-600" id="detailCity">–</div>
+            <div class="col-5 text-muted">Gender</div>
+            <div class="col-7 fw-600" id="detailGender">–</div>
+            <div class="col-5 text-muted">Rating</div>
+            <div class="col-7 fw-600"><span id="detailRating2"></span> / 5.0</div>
+          </div>
+          <hr style="border-color:var(--clr-border)">
+          <button class="btn-interest-lg w-100 mb-3" id="interestBtn">
+            🤍 Add to Shortlist
+          </button>
+          <a href="listing.html" class="btn btn-outline-secondary w-100 rounded-3">
+            ← Back to Listings
+          </a>
+
+          <!-- Contact stub -->
+          <div class="mt-4 p-3 rounded-3" style="background:#f0faf8;border:1px solid #c8e8e4">
+            <p class="mb-1" style="font-size:.85rem;font-weight:600;color:var(--clr-primary)">
+              📞 Contact the Owner
+            </p>
+            <p class="mb-0 text-muted" style="font-size:.82rem">
+              Login and express interest to receive the owner's contact details.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Similar Properties -->
+  <div class="container pb-5">
+    <h4 class="section-heading mb-4">Similar <span>Properties</span></h4>
+    <div class="row row-cols-1 row-cols-md-3 g-4" id="similarGrid">
+      <!-- populated by JS -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-bottom text-center">
+        © 2025 PG Stay. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Welcome to PG Stay</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="auth-panel" id="loginPanel">
+            <form id="loginForm">
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="loginEmail" name="loginEmail" placeholder="Email" required>
+                <label for="loginEmail">Email</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="loginPass" name="loginPass" placeholder="Password" required>
+                <label for="loginPass">Password</label>
+              </div>
+              <button type="submit" class="btn-auth-submit">Log In</button>
+            </form>
+            <p class="auth-toggle mt-3">No account? <a class="auth-toggle-link">Sign up</a></p>
+          </div>
+          <div class="auth-panel d-none" id="signupPanel">
+            <form id="signupForm">
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="signupName" name="signupName" placeholder="Name" required>
+                <label for="signupName">Full name</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="signupEmail" name="signupEmail" placeholder="Email" required>
+                <label for="signupEmail">Email</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="signupPass" name="signupPass" placeholder="Password" required minlength="6">
+                <label for="signupPass">Password</label>
+              </div>
+              <div class="form-floating mb-3">
+                <input type="tel" class="form-control" id="signupPhone" name="signupPhone" placeholder="Phone">
+                <label for="signupPhone">Phone (optional)</label>
+              </div>
+              <button type="submit" class="btn-auth-submit">Create Account</button>
+            </form>
+            <p class="auth-toggle mt-3">Have account? <a class="auth-toggle-link">Log in</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastArea" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Also populate the second rating field and load similar
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Wait for detail to load then set rating2
+      setTimeout(() => {
+        const r1 = document.getElementById('detailRating');
+        const r2 = document.getElementById('detailRating2');
+        if (r1 && r2) r2.textContent = r1.textContent;
+
+        // Load similar (all properties)
+        fetch('./php/properties.php?action=list&max=99999')
+          .then(r => r.json())
+          .then(data => {
+            const params = new URLSearchParams(window.location.search);
+            const curId  = params.get('id');
+            const grid   = document.getElementById('similarGrid');
+            if (!data.success || !grid) return;
+            const similar = data.data.filter(p => String(p.id) !== curId).slice(0, 3);
+            grid.innerHTML = similar.map(p => {
+              const img = p.image ? ('./' + p.image) : './images/placeholder.jpg';
+              return `<div class="col">
+                <div class="prop-card" style="cursor:pointer"
+                     onclick="window.location.href='property-detail.html?id=${p.id}'">
+                  <div class="prop-card-img">
+                    <img src="${img}" alt="${p.name}" loading="lazy"
+                         onerror="this.src='./images/placeholder.jpg'" style="height:160px;object-fit:cover;width:100%">
+                    <span class="badge-gender ${p.gender==='Male'?'male':p.gender==='Female'?'female':'any'}">${p.gender}</span>
+                  </div>
+                  <div class="prop-card-body">
+                    <h5 class="prop-name">${p.name}</h5>
+                    <p class="prop-location">📍 ${p.city}</p>
+                    <div class="prop-price">₹${Number(p.price).toLocaleString('en-IN')} <small>/mo</small></div>
+                  </div>
+                </div>
+              </div>`;
+            }).join('');
+          });
+      }, 800);
+    });
+  </script>
+</body>
+</html>
